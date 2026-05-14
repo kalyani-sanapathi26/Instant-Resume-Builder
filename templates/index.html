@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- WELCOME SCREEN -->
+  <div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+      <h1>Welcome to Smart Resume Builder</h1>
+      <p>Create beautiful resumes for freshers and employees in just a few steps.</p>
+      <button id="startBtn" class="btn-primary">Create My Resume</button>
+    </div>
+  </div>
+
+  <header>
+    <div>
+      <h1>Instant Student Resume Builder</h1>
+      <p>Create resumes for freshers and employees with live preview.</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- LEFT: FORM -->
+    <div class="panel form-panel">
+      <h2>Fill Your Details</h2>
+
+      <!-- Profile Type -->
+      <h3>Profile Type</h3>
+      <div class="form-group">
+        <label>Are you a Fresher or Employee?</label>
+        <div class="radio-row">
+          <label>
+            <input type="radio" name="profileType" value="fresher" checked>
+            Fresher
+          </label>
+          <label>
+            <input type="radio" name="profileType" value="employee">
+            Employee
+          </label>
+        </div>
+      </div>
+
+      <!-- Personal Info -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input id="name" placeholder="e.g. Ananya Sharma" />
+      </div>
+
+      <div class="form-group">
+        <label for="headline">Headline / Role</label>
+        <input id="headline" placeholder="e.g. Computer Science Student | Web Developer" />
+      </div>
+
+      <div class="two-column">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input id="phone" placeholder="+91-XXXXXXXXXX" />
+        </div>
+      </div>
+
+      <!-- PHOTO -->
+      <h3>Profile Photo</h3>
+      <div class="form-group">
+        <label for="photo">Upload Photo</label>
+        <input type="file" id="photo" accept="image/*" />
+        <small>Square photo looks best. (only for preview, not stored on server)</small>
+      </div>
+
+      <div class="form-group">
+        <label for="linkedin">LinkedIn URL</label>
+        <input id="linkedin" placeholder="https://www.linkedin.com/in/yourprofile" />
+      </div>
+
+      <div class="form-group">
+        <label for="github">GitHub URL</label>
+        <input id="github" placeholder="https://github.com/yourusername" />
+      </div>
+
+      <!-- Education -->
+      <h3>Education</h3>
+      <div class="form-group">
+        <label for="college">College Name</label>
+        <input id="college" placeholder="e.g. XYZ Institute of Technology" />
+      </div>
+      <div class="two-column">
+        <div class="form-group">
+          <label for="degree">Degree / Branch</label>
+          <input id="degree" placeholder="e.g. B.Tech in CSE" />
+        </div>
+        <div class="form-group">
+          <label for="gradYear">Graduation Year</label>
+          <input id="gradYear" placeholder="e.g. 2026" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="educationDetails">Extra Details (CGPA, coursework)</label>
+        <textarea id="educationDetails" placeholder="e.g. CGPA: 8.5/10, Relevant coursework: Data Structures, DBMS"></textarea>
+      </div>
+
+      <!-- Project -->
+      <h3>Project</h3>
+      <div class="form-group">
+        <label for="projectTitle">Project Title</label>
+        <input id="projectTitle" placeholder="e.g. Online Resume Builder" />
+      </div>
+      <div class="form-group">
+        <label for="projectTech">Tech Used</label>
+        <input id="projectTech" placeholder="e.g. HTML, CSS, JavaScript" />
+      </div>
+      <div class="form-group">
+        <label for="projectDesc">Project Description</label>
+        <textarea id="projectDesc" placeholder="Describe what you built, what problem it solves, and your role."></textarea>
+      </div>
+
+      <!-- Work Experience -->
+      <div id="experienceSection" style="display: none;">
+        <h3>Work Experience</h3>
+        <div class="form-group">
+          <label for="companyName">Company Name</label>
+          <input id="companyName" placeholder="e.g. TCS, Infosys" />
+        </div>
+
+        <div class="form-group">
+          <label for="jobRole">Job Role / Designation</label>
+          <input id="jobRole" placeholder="e.g. Software Engineer" />
+        </div>
+
+        <div class="form-group">
+          <label for="experienceYears">Total Experience (Years)</label>
+          <input id="experienceYears" placeholder="e.g. 1.5" />
+        </div>
+
+        <div class="form-group">
+          <label for="jobDesc">Work Description</label>
+          <textarea id="jobDesc" placeholder="Describe your responsibilities and achievements"></textarea>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <h3>Skills</h3>
+      <div class="form-group">
+        <label for="skills">Skills (comma separated)</label>
+        <input id="skills" placeholder="e.g. C, C++, Java, HTML, CSS, JavaScript, SQL" />
+      </div>
+
+      <!-- Achievements -->
+      <h3>Achievements</h3>
+      <div class="form-group">
+        <label for="achievements">Achievements (one per line)</label>
+        <textarea id="achievements" placeholder="e.g. Winner, College Hackathon 2025&#10;e.g. 2nd place, Coding Contest"></textarea>
+      </div>
+
+      <!-- Summary -->
+      <h3>Summary</h3>
+      <div class="form-group">
+        <label for="summary">Short Summary / Objective</label>
+        <textarea id="summary" placeholder="Motivated computer science student with strong foundation in web development and problem solving."></textarea>
+      </div>
+
+      <!-- Declaration -->
+      <h3>Declaration</h3>
+      <div class="form-group">
+        <label for="declaration">Declaration Text</label>
+        <textarea id="declaration">I hereby declare that the above-mentioned information is true to the best of my knowledge.</textarea>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-row">
+        <button class="btn-secondary" id="saveBtn" type="button">Save Resume</button>
+        <button class="btn-secondary" id="clearBtn" type="button">Clear Saved</button>
+      </div>
+      <button class="btn-primary full-width" id="downloadBtn" type="button">
+        Download as PDF (coming soon)
+      </button>
+    </div>
+
+    <!-- RIGHT: RESUME PREVIEW -->
+    <div class="panel preview-panel">
+      <h2>Live Preview</h2>
+      <div id="resumePreview" class="resume">
+        <div class="resume-header-main">
+          <div class="resume-header-text">
+            <div class="resume-name" id="outName">Your Name</div>
+            <div class="tagline" id="outHeadline">Your headline / role</div>
+            <div class="resume-contact">
+              <span id="outEmail">Email</span>
+              <span id="sepPhone"> • </span><span id="outPhone">Phone</span>
+              <span id="sepLinkedIn"> • </span><a href="#" id="outLinkedIn" target="_blank">LinkedIn</a>
+              <span id="sepGitHub"> • </span><a href="#" id="outGitHub" target="_blank">GitHub</a>
+            </div>
+          </div>
+          <div class="photo-wrapper">
+            <img id="outPhoto" alt="Profile Photo" />
+          </div>
+        </div>
+
+        <div id="outSummarySection">
+          <div class="resume-section-title">Summary</div>
+          <p class="resume-item-desc" id="outSummary">
+            Write 2–3 lines summary about your skills, interests and what you are looking for.
+          </p>
+        </div>
+
+        <div id="outEducationSection">
+          <div class="resume-section-title">Education</div>
+          <div class="resume-item-title" id="outCollege">College Name</div>
+          <div class="resume-item-sub" id="outDegreeYear">Degree • Graduation Year</div>
+          <p class="resume-item-desc" id="outEducationDetails">CGPA, coursework etc.</p>
+        </div>
+
+        <div id="outProjectSection">
+          <div class="resume-section-title">Project</div>
+          <div class="resume-item-title" id="outProjectTitle">Project Title</div>
+          <div class="resume-item-sub" id="outProjectTech">Tech stack</div>
+          <p class="resume-item-desc" id="outProjectDesc">Project description</p>
+        </div>
+
+        <div id="outExperienceSection" style="display: none;">
+          <div class="resume-section-title">Work Experience</div>
+          <div class="resume-item-title" id="outCompanyName">Company Name</div>
+          <div class="resume-item-sub" id="outJobRole">Role • Experience</div>
+          <p class="resume-item-desc" id="outJobDesc">Description</p>
+        </div>
+
+        <div id="outSkillsSection">
+          <div class="resume-section-title">Skills</div>
+          <ul id="outSkillsList">
+            <li>Skill 1</li>
+            <li>Skill 2</li>
+          </ul>
+        </div>
+
+        <div id="outAchievementsSection">
+          <div class="resume-section-title">Achievements</div>
+          <ul id="outAchievementsList">
+            <li>Achievement 1</li>
+            <li>Achievement 2</li>
+          </ul>
+        </div>
+
+        <div id="outDeclarationSection">
+          <div class="resume-section-title">Declaration</div>
+          <p class="resume-item-desc" id="outDeclaration">
+            I hereby declare that the above-mentioned information is true to the best of my knowledge.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
